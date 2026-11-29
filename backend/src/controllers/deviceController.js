@@ -70,17 +70,40 @@ export const createDevice = async (req, res) => {
 
 export const heartbeat = async (req, res) => {
   try {
-    await Device.findByIdAndUpdate(req.device._id, {
-      lastSeen: new Date(),
-      ipAddress: req.ip,
+    const device = await Device.findByIdAndUpdate(
+      req.device._id,
+      {
+        $set: {
+          lastSeen: new Date(),
+          ipAddress: req.ip,
+        },
+      },
+      { new: true }
+    );
+
+    if (!device) {
+      return res.status(404).json({
+        success: false,
+        message: "Device not found",
+      });
+    }
+
+    req.app.get("io")?.emit("device:update", {
+      deviceId: device.deviceId,
+      status: "online",
+      lastSeen: device.lastSeen,
     });
 
-    res.json({
+    res.status(200).json({
       success: true,
       message: "Heartbeat received",
+      deviceId: device.deviceId,
+      serverTime: new Date().toISOString(),
     });
 
   } catch (error) {
+    console.error("Heartbeat error:", error.message);
+
     res.status(500).json({
       success: false,
       message: "Heartbeat failed",
