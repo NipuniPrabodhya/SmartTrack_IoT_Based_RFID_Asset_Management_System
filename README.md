@@ -1,6 +1,18 @@
 # SmartTrack – IoT-Based RFID Asset Management System
 
-**Project Status:** Software MVP completed · Hardware integration in progress
+<p align="center">
+  <strong>Industrial Asset Management | Embedded Systems | Internet of Things</strong>
+</p>
+
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white">
+  <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-00684A?style=flat-square&logo=mongodb&logoColor=white">
+  <img alt="ESP32 planned" src="https://img.shields.io/badge/ESP32-Planned-334155?style=flat-square">
+  <img alt="Status" src="https://img.shields.io/badge/Status-In%20Development-0F766E?style=flat-square">
+</p>
+
+**Project status:** Software MVP implemented and simulation tested; physical hardware integration pending.
 
 ## Overview
 
@@ -20,11 +32,45 @@ The current software prototype supports simulated RFID transactions, allowing th
 - IoT device registration and API key authentication.
 - Device heartbeat endpoint and connectivity monitoring, pending physical device testing.
 
+## User Interface & Experience
+
+The web application adopts an industrial control-centre aesthetic, prioritizing operational visibility, clear navigation and efficient equipment management.
+
+| Interface | Purpose |
+|---|---|
+| Operations overview | Six KPI cards, asset distribution chart, system summary and recent transactions |
+| Asset management | Search, register, edit and retire equipment with RFID identifiers |
+| Employee management | Search, register, edit and deactivate employee records |
+| RFID scan station | Select or enter registered UIDs, simulate scans and view transaction results |
+| Transaction history | Review borrowing and returning records, source and timestamps |
+| IoT device management | Register stations, generate API keys and inspect connectivity status |
+| Administrator sign-in | Dedicated login screen and protected application workspace |
+
+### Design principles
+
+- Deep navy navigation, industrial teal accents and neutral light-grey surfaces.
+- Consistent typography, Lucide icons, card layouts and status indicators.
+- Responsive navigation and layouts for desktop and smaller screens.
+- Searchable management tables, labelled forms, inline validation feedback and empty states.
+- Periodic dashboard refresh every five seconds, with manual refresh support.
+
+### Interface previews
+
+<!-- Add actual screenshots to docs/screenshots/ and uncomment the matching entries below. Crop or redact any API keys, credentials or sensitive employee information before publishing. -->
+
+<!--
+| Operations overview | Asset management |
+|---|---|
+| ![Operations overview](docs/screenshots/dashboard.png) | ![Asset management](docs/screenshots/assets.png) |
+| **RFID scan station** | **IoT device management** |
+| ![RFID scan station](docs/screenshots/rfid-scan.png) | ![IoT device management](docs/screenshots/devices.png) |
+-->
+
 ## Technology Stack
 
 | Component | Technology |
 |---|---|
-| Frontend | React.js, Vite, CSS |
+| Frontend | React.js, Vite, CSS, Lucide React |
 | Backend | Node.js, Express.js |
 | Database | MongoDB Atlas, Mongoose |
 | Authentication | JWT, bcryptjs |
