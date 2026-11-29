@@ -1,7 +1,10 @@
+import Device from "../models/Device.js";
 import mongoose from "mongoose";
 import Employee from "../models/Employee.js";
 import Asset from "../models/Asset.js";
 import Transaction from "../models/Transaction.js";
+
+const DUPLICATE_SCAN_WINDOW = 5000;
 
 export const processScan = async (req, res) => {
   const session = await mongoose.startSession();
@@ -46,6 +49,22 @@ export const processScan = async (req, res) => {
           { status: 404 }
         );
       }
+
+      // Prevent duplicate RFID transactions
+const recentTransaction = await Transaction.findOne({
+  employee: employee._id,
+  asset: asset._id,
+  timestamp: {
+    $gte: new Date(Date.now() - DUPLICATE_SCAN_WINDOW),
+  },
+}).session(session);
+
+if (recentTransaction) {
+  throw Object.assign(
+    new Error("Duplicate scan detected. Please wait 5 seconds."),
+    { status: 409 }
+  );
+}
 
       let type;
       let dueDate = null;
@@ -102,6 +121,22 @@ export const processScan = async (req, res) => {
         { session }
       );
 
+      // Update IoT device statistics
+if (req.device) {
+  await Device.findByIdAndUpdate(
+    req.device._id,
+    {
+      $inc: {
+        totalScans: 1,
+      },
+      $set: {
+        lastSeen: new Date(),
+        ipAddress: req.ip,
+      },
+    },
+    { session }
+  );
+}
       result = {
         type,
         employee: employee.name,
