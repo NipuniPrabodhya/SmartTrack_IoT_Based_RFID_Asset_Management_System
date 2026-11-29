@@ -10,6 +10,8 @@ import cors from "cors";
 import http from "http";
 import { Server } from "socket.io";
 import connectDB from "./config/db.js";
+import jwt from "jsonwebtoken";
+import Admin from "./models/Admin.js";
 
 dotenv.config();
 
@@ -46,6 +48,35 @@ const io = new Server(server, {
 
 
 app.set("io", io);
+// Authenticate Socket.IO connections
+io.use(async (socket, next) => {
+  try {
+    const token = socket.handshake.auth?.token;
+
+    if (!token) {
+      return next(new Error("Authentication required"));
+    }
+
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET,
+      { algorithms: ["HS256"] }
+    );
+
+    const admin = await Admin.findById(decoded.id);
+
+    if (!admin) {
+      return next(new Error("Unauthorized access"));
+    }
+
+    socket.admin = admin;
+
+    next();
+
+  } catch (error) {
+    next(new Error("Invalid or expired token"));
+  }
+});
 
 io.on("connection", (socket) => {
   console.log(`Client connected: ${socket.id}`);
