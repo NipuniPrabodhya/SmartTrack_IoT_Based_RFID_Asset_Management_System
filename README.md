@@ -8,29 +8,34 @@
   <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB">
   <img alt="Node.js" src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-00684A?style=flat-square&logo=mongodb&logoColor=white">
-  <img alt="ESP32 planned" src="https://img.shields.io/badge/ESP32-Planned-334155?style=flat-square">
+  <img alt="ESP32" src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white">
+  <img alt="Socket.IO" src="https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socket.io&logoColor=white">
+  <img alt="PlatformIO" src="https://img.shields.io/badge/PlatformIO-F5822A?style=flat-square&logo=platformio&logoColor=white">
   <img alt="Status" src="https://img.shields.io/badge/Status-In%20Development-0F766E?style=flat-square">
 </p>
 
-**Project status:** Software MVP implemented and simulation tested; physical hardware integration pending.
+**Project status:** Full-stack application and ESP32 integration implemented; manual transactions tested and RFID reader reliability validation ongoing.
 
 ## Overview
 
-SmartTrack is an IoT-based asset management system designed to automate equipment identification, borrowing, returning and monitoring using RFID technology. It targets industrial, educational and organizational environments, with a centralized web dashboard and a planned ESP32-based RFID scanning station.
+SmartTrack is an IoT-based asset management system designed to automate equipment identification, borrowing, returning and monitoring using RFID technology. It targets industrial, educational and organizational environments, with a centralized web dashboard and an ESP32-based RFID scanning station.
 
-The current software prototype supports simulated RFID transactions, allowing the complete borrowing and returning workflow to be tested before physical hardware integration.
+The system supports both physical RFID and manual transactions, with real-time updates to the web interface through authenticated Socket.IO connections.
 
 ## Features
 
-- Administrator authentication using JWT and bcrypt password hashing.
-- Employee and asset registration, editing and deactivation.
+- JWT-based administrator authentication and password hashing.
+- Employee and asset registration, editing and deactivation or retirement.
 - RFID tag assignment and validation.
-- Simulated RFID-based equipment borrowing and returning.
+- Physical RFID and manual equipment borrowing and returning.
 - Asset availability, overdue asset and transaction monitoring.
-- Dashboard analytics with automatic periodic refresh.
-- Transaction history and audit records.
-- IoT device registration and API key authentication.
-- Device heartbeat endpoint and connectivity monitoring, pending physical device testing.
+- Real-time dashboard updates and transaction history.
+- Two-stage employee and asset identification with a 15-second scan timeout.
+- Five-second automatic transaction display reset for physical and manual workflows.
+- Multiple RFID station registration, API key authentication and device selection.
+- Device heartbeat, online/offline monitoring and scan counters.
+- Duplicate transaction prevention within a five-second window.
+- ESP32 Wi-Fi reconnection and authenticated HTTP communication.
 
 ## User Interface & Experience
 
@@ -41,30 +46,28 @@ The web application adopts an industrial control-centre aesthetic, prioritizing 
 | Operations overview | Six KPI cards, asset distribution chart, system summary and recent transactions |
 | Asset management | Search, register, edit and retire equipment with RFID identifiers |
 | Employee management | Search, register, edit and deactivate employee records |
-| RFID scan station | Select or enter registered UIDs, simulate scans and view transaction results |
+| RFID scan station | Monitor physical scans, select RFID readers and process manual transactions |
 | Transaction history | Review borrowing and returning records, source and timestamps |
 | IoT device management | Register stations, generate API keys and inspect connectivity status |
 | Administrator sign-in | Dedicated login screen and protected application workspace |
 
 ### Design principles
 
-- Deep navy navigation, industrial teal accents and neutral light-grey surfaces.
+- Industrial Cyber Blue dark interface with clear status indicators.
 - Consistent typography, Lucide icons, card layouts and status indicators.
 - Responsive navigation and layouts for desktop and smaller screens.
 - Searchable management tables, labelled forms, inline validation feedback and empty states.
-- Periodic dashboard refresh every five seconds, with manual refresh support.
+- Real-time event-driven updates and periodic device status checks.
 
 ### Interface previews
 
-<!-- Add actual screenshots to docs/screenshots/ and uncomment the matching entries below. Crop or redact any API keys, credentials or sensitive employee information before publishing. -->
+#### Overview Dashboard
 
-<!--
-| Operations overview | Asset management |
-|---|---|
-| ![Operations overview](docs/screenshots/dashboard.png) | ![Asset management](docs/screenshots/assets.png) |
-| **RFID scan station** | **IoT device management** |
-| ![RFID scan station](docs/screenshots/rfid-scan.png) | ![IoT device management](docs/screenshots/devices.png) |
--->
+![SmartTrack Overview Dashboard](docs/screenshots/SmartTrackHome.png)
+
+#### RFID Operations Centre
+
+![SmartTrack RFID Operations Centre](docs/screenshots/SmartTrack_RFIDStation.png)
 
 ## Technology Stack
 
@@ -76,27 +79,28 @@ The web application adopts an industrial control-centre aesthetic, prioritizing 
 | Authentication | JWT, bcryptjs |
 | API communication | REST APIs, Axios |
 | Data visualization | Recharts |
-| Real-time infrastructure | Socket.IO (backend configured) |
-| Microcontroller (planned) | ESP32 |
-| RFID reader (planned) | RC522, 13.56 MHz |
-| Embedded programming (planned) | C++, Arduino IDE |
-| Hardware communication (planned) | SPI |
-| Network communication (planned) | Wi-Fi |
-| Electronic schematic design (planned) | EasyEDA |
+| Real-time infrastructure | Socket.IO (authenticated real-time events) |
+| Microcontroller | ESP32 |
+| RFID reader | RC522, 13.56 MHz |
+| Embedded programming | C++, Arduino framework, PlatformIO |
+| Hardware communication | SPI |
+| Network communication | Wi-Fi |
+| Electronic schematic design | EasyEDA |
 
 ## System Architecture
 
 ```mermaid
 flowchart LR
-    A[RFID tags] -.-> B[RC522 reader]
-    B -. SPI .-> C[ESP32]
-    C -. Wi-Fi / REST API .-> D[Express backend]
+    A[Employee and asset RFID tags] --> B[MFRC522 reader]
+    B -->|SPI| C[ESP32]
+    C -->|Wi-Fi / HTTP REST API| D[Express backend]
     E[React web dashboard] <-->|REST API| D
+    D -->|Socket.IO events| E
     D <--> F[(MongoDB Atlas)]
-    G[RFID simulation] --> D
+    G[Manual transaction interface] --> D
 ```
 
-Dashed connections represent the planned physical hardware integration. The web application and simulation workflow are implemented.
+The ESP32 sends authenticated scan and heartbeat requests to the backend. The backend validates identities, processes borrowing and returning transactions, updates MongoDB and publishes real-time events to the dashboard.
 
 ## Hardware Components
 
@@ -107,6 +111,21 @@ Dashed connections represent the planned physical hardware integration. The web 
 | Compatible 13.56 MHz RFID tags | 2 |
 | Jumper wires | As required |
 | USB data cable | 1 |
+
+### RFID wiring
+
+| MFRC522 pin | ESP32 pin |
+|---|---|
+| SDA / SS | GPIO 5 |
+| SCK | GPIO 18 |
+| MOSI | GPIO 23 |
+| MISO | GPIO 19 |
+| RST | GPIO 22 |
+| GND | GND |
+| 3.3V | 3.3V |
+| IRQ | Not connected |
+
+Use a suitable 3.3V supply for the MFRC522. The EasyEDA schematic is maintained in `hardware/`.
 
 ## Project Structure
 
@@ -127,9 +146,16 @@ SmartTrack/
 │       ├── context/
 │       ├── pages/
 │       └── services/
-├── firmware/       # Planned ESP32 firmware
-├── hardware/       # Planned EasyEDA schematic
-├── docs/           # Project documentation
+├── firmware/
+│   └── SmartTrack_Firmware/
+│       ├── include/
+│       ├── src/main.cpp
+│       └── platformio.ini
+├── hardware/       # EasyEDA schematic
+├── docs/
+│   └── screenshots/
+│       ├── overview.png
+│       └── rfid-station.png
 ├── .gitignore
 └── README.md
 ```
@@ -209,16 +235,48 @@ npm run dev
 
 Open `http://localhost:5173` and log in with the administrator credentials created during setup.
 
-## RFID Simulation Workflow
+### 4. Configure the ESP32 firmware
 
-1. Register an employee with a sample RFID UID, such as `A1B2C3D4`.
-2. Register an available asset with a different UID, such as `E5F6A7B8`.
-3. Enter both identifiers in the RFID scan interface and submit the transaction.
-4. Verify that the asset status changes to borrowed.
-5. Submit the same pair again to simulate returning the asset.
-6. Review the dashboard and transaction history.
+Open `firmware/SmartTrack_Firmware` in PlatformIO. Register a device in the web application and create `include/secrets.h` locally:
 
-The default borrowing period is 24 hours. These example UIDs are for simulation only.
+```cpp
+#pragma once
+#define WIFI_SSID "your_wifi_name"
+#define WIFI_PASSWORD "your_wifi_password"
+#define SERVER_URL "http://YOUR_COMPUTER_LAN_IP:5000/api/devices"
+#define DEVICE_ID "your_registered_device_id"
+#define DEVICE_API_KEY "your_generated_device_api_key"
+```
+
+Connect the ESP32 and backend computer to the same accessible local network. Build and upload using PlatformIO and open the serial monitor at 115200 baud. MongoDB Atlas requires internet connectivity. Never commit the secrets file.
+
+## Transaction Workflow
+
+### Physical RFID transaction
+
+1. The ESP32 connects to Wi-Fi and sends a heartbeat.
+2. Scan a registered employee card.
+3. Scan a registered asset tag within 15 seconds.
+4. The backend validates the pair and processes the transaction.
+5. The dashboard displays the result through Socket.IO.
+6. The live display is designed to reset after five seconds, without deleting transaction records.
+
+### Manual transaction
+
+1. Register an employee and an asset with distinct RFID UIDs.
+2. Select or enter their UIDs in the manual transaction form.
+3. Submit once and verify the result and asset status.
+4. The display and remaining inputs reset after five seconds.
+5. To return the asset, submit the same pair again after the duplicate protection window.
+
+| Asset condition | Action |
+|---|---|
+| Available | Borrow |
+| Borrowed by the same employee | Return |
+| Borrowed by another employee or unavailable | Reject |
+| Invalid RFID or inactive employee | Reject |
+
+The default borrowing period is 24 hours. Manual transactions do not require physical hardware.
 
 ## API Overview
 
@@ -232,13 +290,15 @@ The default borrowing period is 24 hours. These example UIDs are for simulation 
 | GET / POST | `/api/assets` | List or register assets |
 | GET / PUT / DELETE | `/api/assets/:id` | View, update or retire an asset |
 | GET | `/api/transactions` | Transaction history |
-| POST | `/api/transactions/scan` | Simulate RFID transaction |
+| POST | `/api/transactions/scan` | Process manual transaction |
 | GET / POST | `/api/devices` | List or register IoT devices |
+| GET | `/api/devices/scan-status` | Read live scan status |
+| POST | `/api/devices/scan-status` | Publish device scan stage |
 | POST | `/api/devices/heartbeat` | Device heartbeat |
 | POST | `/api/devices/scan` | Physical device transaction endpoint |
 | GET | `/api/dashboard` | Dashboard analytics |
 
-Management endpoints require an administrator JWT. Device heartbeat and scan endpoints require `x-device-id` and `x-api-key` headers.
+Management endpoints require an administrator JWT. Device heartbeat, scan and scan-status POST endpoints require `x-device-id` and `x-api-key` headers.
 
 ## Development Roadmap
 
@@ -248,13 +308,20 @@ Management endpoints require an administrator JWT. Device heartbeat and scan end
 - [x] Web dashboard development
 - [x] RFID simulation and borrowing/returning workflow
 - [x] IoT device registration and authentication endpoints
-- [ ] Duplicate transaction prevention and device scan counter improvements
-- [ ] Authenticated Socket.IO frontend integration
-- [ ] Electronic circuit schematic design using EasyEDA
-- [ ] ESP32 and RC522 hardware integration
-- [ ] Embedded firmware and Wi-Fi communication
-- [ ] End-to-end physical prototype testing
+- [x] Duplicate transaction prevention and device scan counter improvements
+- [x] Authenticated Socket.IO frontend integration
+- [x] Electronic circuit schematic design using EasyEDA
+- [x] ESP32 and RC522 hardware integration
+- [x] Embedded firmware and Wi-Fi communication
+- [x] Manual transaction automatic reset tested
+- [x] Physical transaction automatic display reset implemented
+- [ ] Resolve intermittent RFID card detection and validate reader reliability
+- [ ] Verify physical automatic reset and complete end-to-end physical prototype testing
 - [ ] Final prototype demonstration and documentation
+
+## Current Project Status
+
+Physical borrowing and returning were demonstrated during development, and the manual transaction reset has been tested successfully. The RC522 currently has an unresolved card detection issue. Reliable physical scanning and end-to-end verification of the physical display reset remain pending.
 
 ## Security and Limitations
 
@@ -262,7 +329,17 @@ Management endpoints require an administrator JWT. Device heartbeat and scan end
 - Device API keys are stored as hashes in the database.
 - RC522-based scanning is intended for short-range, tap-based identification, not continuous location tracking.
 - RFID UIDs alone are not secure authentication credentials for high-value assets.
+- Scan status sessions are held in backend memory and reset when the server restarts.
+- HTTP device communication is intended for a trusted local network; HTTPS is recommended before external deployment.
 - The current implementation is a development prototype; additional security hardening and hardware testing are required before production use.
+
+## Future Enhancements
+
+- Overdue return notifications and exportable reports.
+- Role-based access control.
+- OLED and buzzer feedback at RFID stations.
+- Offline transaction buffering and synchronization.
+- Improved hardware enclosure and reader reliability.
 
 ## Applications
 
