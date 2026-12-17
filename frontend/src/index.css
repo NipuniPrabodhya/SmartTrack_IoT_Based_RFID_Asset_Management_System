@@ -753,3 +753,357 @@ tbody tr:hover {
     transition: none !important;
   }
 }
+
+/* ========================================
+   RFID Operations Centre
+   ======================================== */
+
+.live-rfid {
+  padding: 24px;
+}
+
+.rfid-section-heading,
+.rfid-device-header,
+.rfid-device-info,
+.rfid-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rfid-section-heading,
+.rfid-device-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.rfid-section-heading {
+  margin-bottom: 22px;
+}
+
+.rfid-section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.rfid-section-heading svg,
+.rfid-device-info svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Device summary */
+
+.rfid-device-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.rfid-summary-card {
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rfid-summary-card span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rfid-summary-card strong {
+  font-size: 30px;
+  color: var(--accent);
+}
+
+.rfid-summary-card.online strong {
+  color: var(--success);
+}
+
+.rfid-summary-card.offline strong {
+  color: var(--muted);
+}
+
+/* Device selector */
+
+.rfid-device-selector {
+  margin-bottom: 22px;
+}
+
+.rfid-device-selector label {
+  margin: 0;
+}
+
+.rfid-device-selector select {
+  margin-bottom: 0;
+}
+
+/* Selected device */
+
+.rfid-device {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+
+.rfid-device-header {
+  margin-bottom: 20px;
+}
+
+.rfid-device-info h3 {
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.rfid-device-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Live scanning stage */
+
+.rfid-stage {
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px 20px;
+  margin-bottom: 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 190px;
+  justify-content: center;
+}
+
+.rfid-stage h2 {
+  font-size: 23px;
+  margin: 0;
+  color: inherit;
+}
+
+.rfid-stage p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.rfid-stage.info {
+  color: var(--accent);
+  border-color: #254775;
+}
+
+.rfid-stage.success {
+  color: var(--success);
+  background: #0d2926;
+  border-color: #1c5347;
+}
+
+.rfid-stage.warning {
+  color: var(--warning);
+  background: #292316;
+  border-color: #5c4821;
+}
+
+.rfid-stage.danger {
+  color: var(--danger);
+  background: #2c1925;
+  border-color: #61283c;
+}
+
+/* Scan countdown */
+
+.rfid-countdown {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 10px;
+}
+
+.rfid-countdown strong {
+  display: block;
+  font-size: 32px;
+  color: var(--warning);
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rfid-countdown small {
+  display: block;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.rfid-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.rfid-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 0.25s linear;
+}
+
+.rfid-progress-fill.urgent {
+  background: var(--warning);
+}
+
+/* Employee and asset cards */
+
+.rfid-identification-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.rfid-card {
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.rfid-card.identified {
+  border-color: #1c5347;
+}
+
+.rfid-card-heading {
+  padding-bottom: 15px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.rfid-card-heading h3 {
+  font-size: 15px;
+  color: var(--text);
+  margin: 0;
+}
+
+.rfid-card.identified .rfid-card-heading svg {
+  color: var(--success);
+}
+
+.rfid-card h2 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.rfid-card dl {
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.rfid-card dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.rfid-placeholder {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.rfid-placeholder p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Physical transaction result */
+
+.rfid-result {
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.rfid-result h3 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+.rfid-result .notice.ok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rfid-result dl {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 15px;
+}
+
+.rfid-result dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.rfid-result .empty {
+  margin: 0;
+}
+
+/* Responsive RFID layout */
+
+@media (max-width: 850px) {
+  .rfid-identification-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rfid-device-summary {
+    gap: 10px;
+  }
+
+  .rfid-summary-card {
+    padding: 14px;
+  }
+
+  .rfid-stage h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .live-rfid {
+    padding: 15px;
+  }
+
+  .rfid-device-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .rfid-card,
+  .rfid-result {
+    padding: 16px;
+  }
+
+  .rfid-stage {
+    padding: 24px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rfid-progress-fill {
+    transition: none;
+  }
+}
