@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import Employee from "../models/Employee.js";
 import Asset from "../models/Asset.js";
 import Transaction from "../models/Transaction.js";
+import { publishTransactionResult } from "./scanStatusController.js";
 
 const DUPLICATE_SCAN_WINDOW = 5000;
 
@@ -147,6 +148,14 @@ if (req.device) {
     });
 
     req.app.get("io").emit("dashboard:update");
+    publishTransactionResult(
+  req,
+  result,
+  result.type === "borrow"
+    ? "Asset borrowed successfully"
+    : "Asset returned successfully",
+  true
+);
 
     res.status(200).json({
       success: true,
@@ -157,14 +166,23 @@ if (req.device) {
     });
 
   } catch (error) {
-    res.status(error.status || 500).json({
-      success: false,
-      message: error.status
-        ? error.message
-        : "Transaction processing failed",
-    });
+  const message = error.status
+    ? error.message
+    : "Transaction processing failed";
 
-    console.error(error.message);
+  publishTransactionResult(
+    req,
+    null,
+    message,
+    false
+  );
+
+  res.status(error.status || 500).json({
+    success: false,
+    message,
+  });
+
+  console.error(error.message);
 
   } finally {
     await session.endSession();
