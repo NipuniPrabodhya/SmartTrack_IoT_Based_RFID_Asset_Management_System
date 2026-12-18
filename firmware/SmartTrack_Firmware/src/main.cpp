@@ -521,6 +521,10 @@ void setup() {
     SPI.begin(SCK_PIN, MISO_PIN, MOSI_PIN, SS_PIN);
 
     rfid.PCD_Init();
+    delay(50);
+
+    rfid.PCD_AntennaOn();
+    rfid.PCD_SetAntennaGain(MFRC522::RxGain_max);
 
     delay(100);
 
@@ -578,8 +582,13 @@ void loop() {
 
     // Read RFID tag
     if (!rfid.PICC_ReadCardSerial()) {
-        return;
-    }
+    Serial.println("Card reading failed. Retrying...");
+
+    rfid.PCD_StopCrypto1();
+
+    delay(200);
+    return;
+}
 
     String uid = "";
 
