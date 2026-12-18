@@ -1,4 +1,4 @@
-# SmartTrack – IoT-Based RFID Asset Management System
+# SmartTrack - IoT-Based RFID Asset Management System
 
 <p align="center">
   <strong>Industrial Asset Management | Embedded Systems | Internet of Things</strong>
